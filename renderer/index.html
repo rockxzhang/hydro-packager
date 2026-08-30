@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Hydro 题包打包器</title>
+<style>
+:root{--bg:#0f1420;--card:#1a2233;--line:#2a3448;--fg:#e7edf7;--mut:#93a1b8;--acc:#4f8cff;--ok:#23b26b;--err:#ff5c6c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 "Microsoft YaHei",sans-serif;padding:20px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:20px;margin-bottom:2px}
+h1 small{color:var(--mut);font-size:12px;font-weight:400}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+label{color:var(--mut);font-size:12px;display:block;margin-bottom:4px}
+input,select{background:#0e1526;border:1px solid var(--line);color:var(--fg);padding:7px 10px;border-radius:8px;font-size:14px;width:100%}
+.btn{background:var(--acc);border:0;color:#fff;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:14px}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--fg)}
+.btn.err{background:var(--err)}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--mut)}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px}
+.pill.ok{background:#123b28;color:var(--ok)}.pill.bad{background:#3f1620;color:var(--err)}
+pre{background:#0e1526;padding:10px;border-radius:8px;overflow:auto;font-size:12px;max-height:180px;white-space:pre-wrap;word-break:break-all}
+.tagbox{display:flex;gap:8px;flex-wrap:wrap}
+.tagbox input{width:180px}
+.radio{display:inline-flex;gap:6px;align-items:center;margin-right:16px}
+a{color:var(--acc);cursor:pointer;text-decoration:none}
+.code{font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Hydro 题包打包器 <small>上传题目(图片/PDF/Word/MD) → 模型生成题包 → 内置 g++ 校验 → 打包可导入 Hydro</small></h1>
+  <p style="margin:6px 0 2px;color:var(--mut);font-size:12px">软件版本：<b id="curVer">--</b>　·　每次打包自动 +1（初始 V1.0.1000）</p>
+
+  <div class="card">
+    <h3 style="margin-bottom:10px">① 基础配置</h3>
+    <div class="row" style="align-items:flex-end">
+      <div><label>owner 起始编号</label><input id="ownerStart" type="number" style="width:150px"></div>
+      <div style="flex:1"><label>保存位置（自动在其下建 bank/ 文件夹）</label>
+        <div class="row"><input id="bankDir" readonly><button class="btn ghost" id="pickDirBtn">选择目录</button></div></div>
+    </div>
+    <div class="row" style="margin-top:10px;align-items:flex-end">
+      <div style="flex:1"><label>tag 标签（可多个）</label>
+        <div class="tagbox" id="tagbox"><input placeholder="如 CSP-J"></div>
+        <button class="btn ghost" id="addTagBtn" style="margin-top:6px">+ 添加标签</button>
+      </div>
+      <div><label>生成测试点</label>
+        <div class="row">
+          <span class="radio"><input type="radio" name="tp" value="10" id="tp10"><label style="margin:0">10</label></span>
+          <span class="radio"><input type="radio" name="tp" value="50" id="tp50" checked><label style="margin:0">50</label></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:10px">② 上传题目文件</h3>
+    <div class="row">
+      <button class="btn ghost" id="pickFileBtn">选择文件</button>
+      <span class="code" id="fileList">未选择</span>
+      <button class="btn" id="runBtn" disabled>开始打包</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:10px">③ 分析模型 <span class="code" style="font-size:12px;color:var(--mut)">（已内置，无需配置）</span></h3>
+    <p class="code" style="color:var(--mut)">Endpoint：<b>https://api.deepseek.com/v1/chat/completions</b>　　模型：<b>deepseek-v4-flash-vision-exp</b>（密钥已内嵌，由制作者预设）</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:8px">运行日志</h3>
+    <pre id="log">（暂无）</pre>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:8px">打包记录（自动增量，本地保存）</h3>
+    <table><thead><tr><th>owner</th><th>题目</th><th>验证</th><th>tag</th></tr></thead><tbody id="recBody"></tbody></table>
+  </div>
+</div>
+<script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "name": "hydro-packager",
+  "version": "1.0.0",
+  "description": "把题目文件(图片/PDF/Word/MD)打包成可导入 Hydro 的题包工具",
+  "main": "main.js",
+  "author": "Hydro",
+  "license": "MIT",
+  "scripts": {
+    "copyTools": "node scripts/copy-tools.js",
+    "start": "electron .",
+    "dist": "npm run copyTools && electron-builder --win nsis",
+    "release": "npm run copyTools && node scripts/build-release.js",
+    "gitrelease": "node scripts/git-release.js"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "mammoth": "^1.8.0",
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.hydro.packager",
+    "productName": "Hydro题包打包器",
+    "icon": "build/icon.ico",
+    "files": ["main.js", "preload.js", "renderer/**", "services/**"],
+    "extraResources": [
+      { "from": "tools/mingw64", "to": "tools/mingw64", "filter": ["**/*"] },
+      { "from": "node.msi", "to": "node.msi" }
+    ],
+    "win": { "target": "nsis" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Hydro题包打包器",
+      "include": "build/installer.nsh"
+    },
+    "portable": { "artifactName": "Hydro题包打包器.exe" }
+  }
+}

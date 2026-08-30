@@ -1,0 +1,21 @@
+# 统一换行：文本用 LF，提交后检出保持 LF
+* text=auto
+* text=auto eol=lf
+
+# 明确二进制文件
+*.png binary
+*.ico binary
+*.exe binary
+*.msi binary
+*.zip binary
+*.ttc binary
+
+# JS/JSON/MD/HTML/YAML 用 LF
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.yaml text eol=lf
+*.nsh text eol=lf
+*.py text eol=lf

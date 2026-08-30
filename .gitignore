@@ -1,0 +1,28 @@
+# dependencies / build artifacts (not version-controlled)
+node_modules/
+tools/
+dist/
+release/
+node/
+node-v20.18.0-win-x64/
+*.zip
+*.msi
+
+# secrets (never commit real API keys)
+services/secrets.local.js
+services/secrets.local.json
+.env
+*.secret.js
+
+# build outputs
+*.exe
+*.blockmap
+builder-debug.yml
+
+# python
+__pycache__/
+*.pyc
+
+# os
+Thumbs.db
+.DS_Store
