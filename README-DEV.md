@@ -48,5 +48,6 @@ npm run dist           # 旧口径：打到 dist/
 ```
 
 ## 说明
-- 若要发布到 GitHub，**务必使用私有仓库**（源码含内嵌的模型 API Key；如改公开请先去掉 Key 或改用占位符）。
-- `.gitattributes` 已统一换行（LF）；`.gitignore` 忽略依赖/工具链/构建产物/密钥相关大文件。
+- 源码**不含真实 API Key**：`config.js` 优先读环境变量 `DEEPSEEK_API_KEY`，其次读本地 gitignored 文件 `services/secrets.local.js`（该文件可放真实 key，但它**不入库**），否则用占位符。公开仓库安全，无需私有。
+- 首次推送需你的 SSH 公钥（已加）：远程走 `ssh.github.com:443`。若改动配置，push 用 SSH 最稳定。
+- `.gitattributes` 已统一换行（LF）；`.gitignore` 忽略依赖/工具链/构建产物/密钥相关文件。
