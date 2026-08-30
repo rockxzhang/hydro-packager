@@ -17,6 +17,8 @@ function gxxPaths() {
   p.push(path.join(__dirname, '..', 'tools', 'mingw64', 'bin', 'g++.exe'));
   // dev: <hydro-packager-parent>/gesp-bank/tools/mingw64
   p.push(path.join(__dirname, '..', 'gesp-bank', 'tools', 'mingw64', 'bin', 'g++.exe'));
+  // migrated workspace: D:\Hydro\gesp-bank
+  p.push(path.join('D:', '\\', 'Hydro', 'gesp-bank', 'tools', 'mingw64', 'bin', 'g++.exe'));
   // fallback: system g++
   p.push('g++');
   return p;

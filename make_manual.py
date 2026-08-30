@@ -20,7 +20,11 @@ try:
 except Exception:
     pass
 
-OUT = os.environ.get('MANUAL_OUT') or r'C:\Users\rockxzhang\Hydro\hydro-packager\dist\Hydro题包打包器-使用说明.pdf'
+# 软件版本（与安装包同名：Hydro题包打包器-<版本>.pdf）
+VER = os.environ.get('APP_VERSION') or 'V1.0.1000'
+OUT = (os.environ.get('MANUAL_OUT')
+       or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dist',
+                       'Hydro题包打包器-%s.pdf' % VER))
 
 H = ParagraphStyle('H', fontName='MSYH_BD', fontSize=16, leading=22, textColor=colors.HexColor('#1a2233'), spaceAfter=6)
 H2 = ParagraphStyle('H2', fontName='MSYH_BD', fontSize=13, leading=18, textColor=colors.HexColor('#4f8cff'), spaceBefore=14, spaceAfter=4)
@@ -52,7 +56,7 @@ def build():
                             title='Hydro题包打包器 使用说明', author='Hydro')
     st = []
     st.append(P('Hydro 题包打包器', TITLE))
-    st.append(P('使用说明 · 把题目文件打包成可导入 Hydro 的题包', SUB))
+    st.append(P('使用说明 · 版本 %s · 把题目文件打包成可导入 Hydro 的题包' % VER, SUB))
     st.append(HRFlowable(width='100%', thickness=1.2, color=colors.HexColor('#4f8cff'), spaceAfter=10))
 
     st.append(P('一、软件简介', H2))
@@ -64,7 +68,7 @@ def build():
         ['保存位置', '可更改本地目录，应用自动在其下建立 bank/ 文件夹'],
         ['tag 标签', '默认 1 个输入框，点“+”可添加多个'],
         ['生成测试点', '10 或 50 二选一'],
-        ['软件版本', '软件自身的版本，初始 V1.0.1000，每次打包动作 +1，显示在软件顶部'],
+        ['软件版本', '软件自身的版本（%s），每次打包动作 +1，显示在软件顶部' % VER],
         ['上传文件', '图片 / PDF / Word / Markdown'],
         ['模型分析', '已内置模型与密钥（Endpoint/Model/API Key 固定），用户无需配置'],
         ['g++ 校验', '内置 mingw g++ 编译参考程序并逐用例校验'],
@@ -74,7 +78,7 @@ def build():
     st.append(Spacer(1, 8))
 
     st.append(P('二、安装', H2))
-    st.append(P('双击安装程序 <b>Hydro题包打包器 Setup 1.0.0.exe</b>，按向导安装。安装过程中会<b>自动静默安装 Node.js 18+ 与 npm</b>（软件已内嵌），无需你预装。安装完成后，桌面与开始菜单会出现“Hydro题包打包器”快捷方式。', B))
+    st.append(P('双击安装程序 <b>Hydro题包打包器-%s.exe</b>，按向导安装。安装过程中会<b>自动静默安装 Node.js 18+ 与 npm</b>（软件已内嵌），无需你预装。安装完成后，桌面与开始菜单会出现“Hydro题包打包器”快捷方式。' % VER, B))
 
     st.append(P('三、无需配置模型', H2))
     st.append(P('本软件已内置分析模型与密钥：<b>Endpoint = https://api.deepseek.com/v1/chat/completions</b>，'
@@ -102,8 +106,8 @@ def build():
     st.append(P('・testdata/config.yaml　时限/内存', LI))
     st.append(P('・testdata/1..N.in + 1..N.out　生成的测试点（10 或 50 个）', LI))
     st.append(P('同时在该目录下生成 <b>题目名_&lt;owner&gt;.zip</b>，即为可导入 Hydro 的上传文件。'
-                '软件顶部会显示<b>软件版本</b>（软件自身版本，每次打包动作 +1，初始 V1.0.1000；'
-                '题目与记录<b>不含</b>版本号）。底部“打包记录”每条包含 owner / 题目 / tag。', B))
+                '软件顶部会显示<b>软件版本</b>（%s，软件自身版本，每次打包动作 +1；'
+                '题目与记录<b>不含</b>版本号）。底部“打包记录”每条包含 owner / 题目 / tag。' % VER, B))
 
     st.append(P('六、常见问题', H2))
     qa = [

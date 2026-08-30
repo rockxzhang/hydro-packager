@@ -11,8 +11,8 @@ function cp(src, dst) {
 // candidate mingw sources (try several likely locations)
 const candidates = [
   path.join(__dirname, '..', '..', 'gesp-bank', 'tools', 'mingw64'),   // <projectParent>/gesp-bank
-  path.join(__dirname, '..', '..', 'Hyper', 'gesp-bank', 'tools', 'mingw64'),
-  'C:\\Users\\rockxzhang\\Hydro\\gesp-bank\\tools\\mingw64',           // original workspace
+  path.join(__dirname, '..', '..', 'Hydro', 'gesp-bank', 'tools', 'mingw64'),  // workspace: D:\Hydro\gesp-bank
+  'D:\\Hydro\\gesp-bank\\tools\\mingw64',                              // migrated workspace
 ];
 const DST = path.join(__dirname, '..', 'tools', 'mingw64');
 if (fs.existsSync(path.join(DST, 'bin', 'g++.exe'))) {

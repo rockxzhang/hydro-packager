@@ -23,9 +23,10 @@ const cmd = 'npx electron-builder --win nsis ' +
 execSync(cmd, { stdio: 'inherit', env: process.env });
 
 // 把说明文档 PDF 一并生成到该版本文件夹（需要本机有 Python + reportlab）
-const pdfOut = path.join(out, 'Hydro题包打包器-使用说明.pdf');
+const pdfOut = path.join(out, 'Hydro题包打包器-' + V + '.pdf');
 try {
   process.env.MANUAL_OUT = pdfOut;
+  process.env.APP_VERSION = V;
   execSync('python make_manual.py', { cwd: path.join(__dirname, '..'), stdio: 'inherit', env: process.env });
   if (fs.existsSync(pdfOut)) console.log('PDF ->', pdfOut);
 } catch (e) {
